@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Animations, Keyframes, Scroll Reveal & Motion Preferences
+   ========================================================================== */
+
+@keyframes shiny-text {
+  0%,
+  90%,
+  100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+  }
+  30%,
+  60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+  }
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}
+
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes flip-word {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+    rotate: 75deg;
+    scale: 0;
+  }
+  78% {
+    opacity: 1;
+    scale: var(--sparkle-scale, 1);
+    rotate: 130deg;
+  }
+}
+
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes timeline-beam {
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    scale: 1;
+  }
+}
+
+.animate-shiny-text {
+  animation: shiny-text 8s infinite;
+}
+
+.animate-gradient-x {
+  animation: gradient-x 6s ease infinite;
+}
+
+.border-beam,
+.moving-border-glow {
+  animation-name: border-beam;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.flip-word {
+  animation: 0.42s cubic-bezier(0.21, 0.47, 0.32, 0.98) both flip-word;
+}
+
+.sparkle {
+  animation-name: sparkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.hero-enter {
+  animation: 0.46s cubic-bezier(0.21, 0.47, 0.32, 0.98) both hero-enter;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+  transition:
+    opacity 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+    transform 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+}
+
+[data-reveal]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Scroll-Driven CSS Progress & Timeline Enhancements */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform: none;
+    scale: 0 1;
+    animation: 1ms linear both scroll-progress;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-rail {
+      view-timeline-name: --timeline-rail;
+      view-timeline-axis: block;
+    }
+
+    .timeline-beam {
+      background: linear-gradient(to bottom, var(--brand), #818cf8, transparent);
+      transform-origin: top;
+      scale: 1 0;
+      animation: 1ms linear both timeline-beam;
+      animation-timeline: --timeline-rail;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-shiny-text,
+  .animate-gradient-x,
+  .border-beam,
+  .moving-border-glow,
+  .flip-word,
+  .sparkle,
+  .hero-enter {
+    animation: none;
+  }
+
+  .sparkle {
+    opacity: 0.7;
+  }
+
+  [data-reveal],
+  [data-reveal]:not([data-revealed="true"]) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .skill-card:hover,
+  .skill-card:focus-within,
+  .social-circle:hover,
+  .contact-card--link:hover,
+  .inline-arrow-link:hover svg,
+  .next-page-card:hover .next-page-card__title svg {
+    transform: none;
+  }
+}
